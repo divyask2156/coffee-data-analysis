@@ -1,0 +1,74 @@
+create database Coffee;
+use Coffee;
+
+-- Q.monthly coffee sales
+-- SELECT DATE_FORMAT(date, '%Y-%m') AS month,SUM(coffee_name) AS total_sales FROM coffee
+-- GROUP BY DATE_FORMAT(date, '%Y-%m')
+-- ORDER BY month;
+
+-- Q. Specific customer purchases
+select Coffee_Name, COUNT(coffee_name) AS Total_Coffee from Coffee
+group by coffee_name
+order by Total_Coffee;
+
+-- Q. max cash type
+select Cash_Type, COUNT(coffee_name) AS Total_Coffee from Coffee
+group by cash_type
+order by Total_Coffee;
+
+-- Q.total revenue by month
+-- select money, date AS Total_date from coffee
+-- group by money
+-- order by Total_date;
+
+-- Q. total sales revenue
+select sum(money) AS Total_Revenue
+from Coffee;
+
+
+-- Q. monthly sales trend
+-- select date_format (date, %Y-%m) AS sales_month, 
+-- count(*) AS total_transactions, sum(money) AS monthly_revenue
+-- from coffee
+-- group by sales_month
+-- order by sales_month;
+
+-- Q. Customer Behavior Analysis (by card)
+-- a. Top Customers by Spending
+select Card, COUNT(*) AS visits, SUM(money) AS Total_Spent
+from Coffee
+group by card
+order by total_spent desc
+limit 10;
+
+-- b. Average Spend per Visit
+select Card, AVG(money) AS Avg_Spend, COUNT(*) AS Visit_Count
+from Coffee
+group by card
+order by avg_spend desc
+limit 10;
+
+--  Q.Daily Sales Trend
+select Date,COUNT(distinct money) AS Total_Transactions,
+SUM(money) AS Total_Revenue
+from Coffee
+group by date
+order by date;
+
+-- Q. Popular Coffee per Day
+select Date, coffee_name, COUNT(*) AS Cups_Sold
+from Coffee
+group by date, coffee_name
+order by date, cups_sold desc;
+
+
+--Q. Average Order Value (AOV)
+SELECT SUM(money) / COUNT(*) AS avg_order_value
+FROM Coffee;
+
+--Q. Coffee Contribution to Sales
+SELECT coffee_name,
+       ROUND(SUM(money) * 100.0 / (SELECT SUM(money) FROM Coffee), 2) AS sales_percentage
+FROM Coffee
+GROUP BY coffee_name
+ORDER BY sales_percentage DESC;
